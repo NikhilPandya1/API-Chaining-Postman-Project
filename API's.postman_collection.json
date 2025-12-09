@@ -1,0 +1,209 @@
+{
+	"info": {
+		"_postman_id": "80b352ae-c7a0-4dbc-b530-45c7d58671cc",
+		"name": "API's",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29013776"
+	},
+	"item": [
+		{
+			"name": "List of Object",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"✅ Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"🔍 Validate id, name & data are not null for all items\", function () {\r",
+							"    const res = pm.response.json();\r",
+							"\r",
+							"    res.forEach((item, index) => {\r",
+							"        pm.expect(item.id, `❌ id is null at index ${index}`).to.not.be.null;\r",
+							"        pm.expect(item.name, `❌ name is null at index ${index}`).to.not.be.null;\r",
+							"        pm.expect(item.data, `❌ data is null at index ${index}`).to.not.be.null;\r",
+							"    });\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.restful-api.dev/objects",
+					"protocol": "https",
+					"host": [
+						"api",
+						"restful-api",
+						"dev"
+					],
+					"path": [
+						"objects"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List of Object  by ID",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "List of Single Object",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"✅ Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.restful-api.dev/objects/6",
+					"protocol": "https",
+					"host": [
+						"api",
+						"restful-api",
+						"dev"
+					],
+					"path": [
+						"objects",
+						"6"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"✅ Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"🔍 Validate full response body fields\", function () {\r",
+							"    const res = pm.response.json();\r",
+							" \r",
+							"\r",
+							"    pm.expect(res.name).to.eql(\"Nikhil pandya MacBook Pro 16\");    \r",
+							"    pm.expect(res.data.year).to.eql(2019);\r",
+							"    pm.expect(res.data.price).to.eql(1849.99);\r",
+							"    pm.expect(res.data[\"CPU model\"]).to.eql(\"Intel Core i9\");\r",
+							"    pm.expect(res.data[\"Hard disk size\"]).to.eql(\"1 TB\");\r",
+							"\r",
+							"\r",
+							"    pm.globals.set(\"{{Unique_id_api}}\", res.id);\r",
+							"   });\r",
+							"\r",
+							" \r",
+							"pm.test(\"🔍 Validate id, name, createdAt & data are not null\", function () {\r",
+							"    const res = pm.response.json();\r",
+							"\r",
+							"    pm.expect(res.id, \"❌ id should not be null\").to.not.be.null;\r",
+							"    pm.expect(res.name, \"❌ name should not be null\").to.not.be.null;\r",
+							"    pm.expect(res.createdAt, \"❌ createdAt should not be null\").to.not.be.null;\r",
+							"    pm.expect(res.data, \"❌ data should not be null\").to.not.be.null;\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"name\": \"Nikhil pandya MacBook Pro 16\",\r\n   \"data\": {\r\n      \"year\": 2019,\r\n      \"price\": 1849.99,\r\n      \"CPU model\": \"Intel Core i9\",\r\n      \"Hard disk size\": \"1 TB\"\r\n   }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.restful-api.dev/objects",
+					"protocol": "https",
+					"host": [
+						"api",
+						"restful-api",
+						"dev"
+					],
+					"path": [
+						"objects"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"✅ Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "https://api.restful-api.dev/objects/{{Unique_id_api}}",
+					"protocol": "https",
+					"host": [
+						"api",
+						"restful-api",
+						"dev"
+					],
+					"path": [
+						"objects",
+						"{{Unique_id_api}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
